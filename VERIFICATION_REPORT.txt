@@ -1,0 +1,24 @@
+SecureGate project verification report
+======================================
+
+Completed checks in the build environment:
+- Python syntax compilation: PASSED (app.py and tests/test_app.py)
+- Project structure and required templates/static assets: PRESENT
+- Automated test suite: INCLUDED (8 test cases)
+
+Runtime test limitation:
+- The build environment does not have Flask, Flask-Bcrypt, Flask-WTF, Flask-Limiter, or PyOTP installed.
+- Installing dependencies was attempted, but this environment has no network/DNS access to PyPI.
+- Therefore the Flask application and pytest suite could not be executed here. Do not interpret syntax compilation as a successful runtime test.
+
+To complete runtime verification on your Windows computer:
+1. Extract the ZIP.
+2. Open CMD in the extracted Secure-Login-System folder.
+3. Run: python -m venv venv
+4. Run: venv\Scripts\activate
+5. Run: pip install -r requirements.txt
+6. Run: python -m pytest -q
+7. Run: python app.py
+8. Open http://127.0.0.1:5000 and test registration, login, dashboard, logout, and optional 2FA.
+
+If tests fail, share the complete terminal output so the issue can be fixed before submission.

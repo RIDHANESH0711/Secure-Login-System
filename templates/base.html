@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A secure account authentication demo with password hashing and optional two-factor authentication.">
+  <title>{% block title %}Secure Login{% endblock %} · SecureGate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+  <nav class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span> SecureGate</a><span class="nav-note"><span class="status-dot"></span> Protected workspace</span></nav>
+  <main class="page-shell">
+    <section class="visual-panel"><div class="visual-copy"><div class="eyebrow">YOUR SECURITY, SIMPLIFIED</div><h1>One secure place<br>for your <em>digital life.</em></h1><p>Thoughtful protection at every step. Sign in confidently with modern authentication safeguards.</p></div><div class="shield-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>✓</span></div><div class="spark spark-a"></div><div class="spark spark-b"></div></div><div class="visual-foot"><span>● ENCRYPTED PASSWORD STORAGE</span><span>BUILT WITH CARE · 2027</span></div></section>
+    <section class="content-panel"><div class="mobile-brand">SECUREGATE / ACCOUNT ACCESS</div>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-list" aria-live="polite">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+      <p class="legal-note">By continuing, you agree to keep your account credentials private.</p>
+    </section>
+  </main>
+  <footer class="footer"><span>© 2027 SecureGate Demo</span><span>SECURITY-FIRST AUTHENTICATION</span></footer>
+</body></html>
